@@ -25,7 +25,7 @@ class Menus extends Extension
 
     public static function import(): void
     {
-        parent::createMenu('Site Menus', 'site-menus', 'icon-bars', 0, [
+        parent::createMenu('Site Menus', '', 'icon-bars', 0, [
             [
                 'title' => 'Menus',
                 'path'  => 'site-menus',
