@@ -1,6 +1,6 @@
 # Site Menus Builder for LaveroAdmin
 
-Build and manage public site navigation menus (`header`, `footer`, `sidebar`, etc.) with drag-and-drop hierarchy and permanent caching.
+Build and manage public site navigation menus (`header`, `footer`, `sidebar`, etc.) with per-menu drag-and-drop hierarchy and permanent caching.
 
 ## Requirements
 
@@ -28,6 +28,7 @@ Use the `site_menu()` helper in Blade templates:
 ## Features
 
 - Multiple named menus (`site_menus` and `site_menu_items` tables)
+- **Per-menu item management**: switch between menus via tabs or open directly from the menus grid; drag-and-drop tree, quick-create form, and `parent_id` selector are all scoped to the active menu
 - Nested drag-and-drop item ordering, icons, target, and visibility controls
 - Cached forever via `Cache::rememberForever` with automatic invalidation on save/delete
 - Full English and Russian localization

@@ -82,6 +82,9 @@ class SiteMenu extends Model
     protected static function booted(): void
     {
         static::saved(fn (self $m) => static::flushCacheForSlug($m->slug));
-        static::deleted(fn (self $m) => static::flushCacheForSlug($m->slug));
+        static::deleted(function (self $m): void {
+            SiteMenuItem::where('menu_id', $m->id)->delete();
+            static::flushCacheForSlug($m->slug);
+        });
     }
 }

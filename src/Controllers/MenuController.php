@@ -22,7 +22,13 @@ class MenuController extends AdminController
         $grid->column('name', trans('lavero-admin-menus::menus.name'));
         $grid->column('slug', trans('lavero-admin-menus::menus.slug'))->label('primary');
         $grid->column('is_active', trans('lavero-admin-menus::menus.is_active'))->switch();
-        $grid->column('items_count', trans('lavero-admin-menus::menus.items'))->display(fn () => $this->items()->count());
+        $grid->column('items_count', trans('lavero-admin-menus::menus.items'))->display(function () {
+            $count = $this->items()->count();
+            $url = admin_url('site-menus/items?menu_id=' . $this->id);
+            $label = e(trans('lavero-admin-menus::menus.manage_items'));
+
+            return "<a href=\"{$url}\" class=\"btn btn-xs btn-outline-primary\"><i class=\"icon-sitemap me-1\"></i>{$label} ({$count})</a>";
+        });
 
         return $grid;
     }

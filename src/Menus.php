@@ -17,6 +17,7 @@ class Menus extends Extension
     protected static function registerRoutes(): void
     {
         parent::routes(function (Router $router) {
+            $router->get('site-menus/items/parents', 'LaveroAdmin\Admin\Menus\Controllers\MenuItemController@parents')->name('site-menus.items.parents');
             $router->resource('site-menus/items', 'LaveroAdmin\Admin\Menus\Controllers\MenuItemController', ['as' => 'site-menus']);
             $router->resource('site-menus', 'LaveroAdmin\Admin\Menus\Controllers\MenuController', ['as' => 'site-menus']);
         });
