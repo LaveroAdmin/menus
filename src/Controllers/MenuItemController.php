@@ -51,7 +51,20 @@ class MenuItemController
                         SiteMenuItem::selectOptions(fn ($q) => $q->where('menu_id', $activeMenu->id))
                     );
                     $form->text('title', trans('admin.title'))->rules('required');
-                    $form->text('url', 'URL')->placeholder('/about');
+                    $form->text('url', 'URL')->placeholder('/about')->rules([
+            'nullable',
+            'string',
+            'max:2048',
+            function ($attribute, $value, $fail) {
+                $trimmed = ltrim((string) $value);
+                if ($trimmed === '') {
+                    return;
+                }
+                if (preg_match('/\A(?:javascript|data|vbscript)\s*:/i', $trimmed)) {
+                    $fail('The URL scheme is not allowed.');
+                }
+            },
+        ]);
                     $form->select('target', trans('lavero-admin-menus::menus.target'))->options([
                         '_self'  => '_self',
                         '_blank' => '_blank',
@@ -184,7 +197,20 @@ class MenuItemController
         )->default(0);
 
         $form->text('title', trans('admin.title'))->rules('required');
-        $form->text('url', 'URL')->placeholder('/about');
+        $form->text('url', 'URL')->placeholder('/about')->rules([
+            'nullable',
+            'string',
+            'max:2048',
+            function ($attribute, $value, $fail) {
+                $trimmed = ltrim((string) $value);
+                if ($trimmed === '') {
+                    return;
+                }
+                if (preg_match('/\A(?:javascript|data|vbscript)\s*:/i', $trimmed)) {
+                    $fail('The URL scheme is not allowed.');
+                }
+            },
+        ]);
         $form->select('target', trans('lavero-admin-menus::menus.target'))->options([
             '_self'  => '_self',
             '_blank' => '_blank',

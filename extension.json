@@ -10,7 +10,7 @@
     },
     "category": "content",
     "icon": "icon-bars",
-    "version": "1.1.1",
+    "version": "1.1.2",
     "author": {
         "name": "Aleksandr Kireev",
         "email": "hello@bespredel.name",
@@ -39,8 +39,12 @@
             "code": "@foreach(site_menu('header') as $item)\n    <a href=\"{{ $item['url'] }}\" target=\"{{ $item['target'] }}\">{{ $item['title'] }}</a>\n@endforeach"
         },
         "requirements": {
-            "en": ["PHP >= 8.1"],
-            "ru": ["PHP >= 8.1"]
+            "en": [
+                "PHP >= 8.1"
+            ],
+            "ru": [
+                "PHP >= 8.1"
+            ]
         },
         "notes": {
             "en": [
@@ -58,6 +62,8 @@
         "php": ">=8.1",
         "laravel": "^10.0 || ^11.0 || ^12.0 || ^13.0",
         "admin": "^1.0",
-        "extensions": ["pdo"]
+        "extensions": [
+            "pdo"
+        ]
     }
 }
