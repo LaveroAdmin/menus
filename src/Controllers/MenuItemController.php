@@ -161,7 +161,7 @@ class MenuItemController
                 ? ' <a href="' . e($branch['url']) . '" class="dd-nodrag small text-muted">' . e($branch['url']) . '</a>'
                 : '';
             $target = ($branch['target'] ?? '_self') === '_blank'
-                ? ' <span class="badge bg-light text-dark border ms-1">_blank</span>'
+                ? ' <span class="la-badge la-badge--neutral ms-1">_blank</span>'
                 : '';
             $badge = empty($branch['is_active'])
                 ? ' <span class="badge bg-secondary ms-1">off</span>'
