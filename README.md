@@ -33,6 +33,17 @@ Use the `site_menu()` helper in Blade templates:
 - Cached forever via `Cache::rememberForever` with automatic invalidation on save/delete
 - Full English and Russian localization
 
+## Publishing
+
+Publish extension resources safely for customization:
+
+```bash
+php artisan admin:publish menus
+php artisan vendor:publish --tag=lavero-admin-menus-views
+php artisan vendor:publish --tag=lavero-admin-menus-lang
+php artisan vendor:publish --tag=lavero-admin-menus-migrations
+```
+
 ## License
 
 The MIT License (MIT). See [LICENSE](LICENSE).
